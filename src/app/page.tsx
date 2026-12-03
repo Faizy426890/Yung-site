@@ -5,10 +5,12 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { MenuIcon, X } from "lucide-react"
 import MusicSection from "./components/Music-Section"
-import ContactSection from "./components/contact-section" 
+import ContactSection from "./components/contact-section"  
+import PortfolioSection from "./components/Portfolio"
 import AboutSection from "./components/About"
 import HeroSection from "./components/Hero-section"
 import OutNowSection from "./components/outnow-section"
+import ScruggleSection from "./components/ScruggleSection"
 import { useState, useEffect } from "react"   
 import SocialMedia from "./components/Links"
 import SocialSection from "./components/Social" 
@@ -119,6 +121,7 @@ export default function BlacRubyPortfolio() {
     <div className="min-h-screen bg-white text-white font-sans overflow-hidden relative">
       {/* Checkered Background Pattern */}
      <HeroSection/>  
+     <ScruggleSection/>
    
 
       {/* Mobile Sidebar */}
@@ -174,7 +177,7 @@ export default function BlacRubyPortfolio() {
     >
       <span className="absolute right-0 top-0 text-6xl text-blue-400 opacity-50 -translate-x-8">"</span>
       <p className="px-10">
-        Supporters expect me to go hard with my grind and never let up — what makes me different is my story,
+        Supporters expect me to go hard with my grind and never let up - what makes me different is my story,
         dedication, and my drive to lead my brand to the top.
       </p>
       <span className="absolute right-0 bottom-0 text-6xl text-blue-400 opacity-50 translate-x-8">"</span>
@@ -187,7 +190,7 @@ export default function BlacRubyPortfolio() {
       viewport={{ once: true, amount: 0.5 }}
       variants={fadeInUp}
     >
-      — YUNG RAVACE
+      — YUNG RAVAGE
     </motion.p>
 
     {/* Clickable Buttons (Fixed z-index) */}
@@ -218,7 +221,8 @@ export default function BlacRubyPortfolio() {
   </div>
 </section> 
 
-  <AboutSection/>
+  <AboutSection/> 
+  <PortfolioSection/>
       <ContactSection />
 
       {/* Footer */}

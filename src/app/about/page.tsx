@@ -326,7 +326,7 @@ export default function AboutSection() {
               {/* Image Container */}
               <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-slate-800/50 shadow-2xl shadow-red-500/20">
                 <Image
-                  src="https://res.cloudinary.com/diml90c1y/image/upload/v1758681482/PHOTO-2025-09-07-00-54-43_sahgi2.jpg"
+                  src="https://res.cloudinary.com/fhf2q5rw/image/upload/v1796260516/WhatsApp_Image_2026-12-03_at_06.02.20.jpg"
                   alt="Jae Kush - Professional Artist Portrait"
                   fill
                   className="object-cover hover:scale-110 transition-transform duration-700 ease-out"

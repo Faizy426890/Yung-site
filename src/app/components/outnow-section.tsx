@@ -1,368 +1,322 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Play, ExternalLink, Music, Clock, TrendingUp } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import { useRef, useState } from "react";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { Unbounded, DM_Sans } from "next/font/google";
+import { Play, ExternalLink, Disc3, Youtube, BellRing } from "lucide-react";
 
-interface Song {
-  id: string
-  title: string
-  description: string
-  youtubeUrl?: string
-  spotifyUrl?: string
-  thumbnail: string
-  duration: string
-  releaseDate: string
-  genre: string
-  plays: string
-  platform: "youtube" | "spotify"
+const display = Unbounded({ subsets: ["latin"], weight: ["600", "700", "800", "900"], display: "swap" });
+const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
+
+const ARTIST = "Yung Ravage";
+const CHANNEL_URL = "https://www.youtube.com/channel/UCNKynbHhfQq58XWygZAfQlQ";
+
+const SONGS = [
+  { id: "pBUWq_5Lwck", title: "Posed 2B" },
+  { id: "x8H3dqxEBcY", title: "Hold It Down" },
+  { id: "I-hvOQC3ZAY", title: "Scruggle" },
+  { id: "Zjj1S9Sayvk", title: "Optxons" },
+  { id: "rRtp1V9-LWs", title: "Tango" },
+  { id: "wafY10SVFYw", title: "New Path (Woof)" },
+];
+
+const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const watch = (id: string) => `https://www.youtube.com/watch?v=${id}`;
+const embed = (id: string) => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+};
+const stagger: Variants = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
+const inView = { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.15 } } as const;
+
+/** Small animated equalizer shown on the track that is currently selected */
+function Equalizer({ color = "bg-fuchsia-400" }: { color?: string }) {
+  return (
+    <span className="flex h-3.5 items-end gap-[3px]" aria-hidden>
+      {[0, 0.2, 0.4].map((d) => (
+        <span
+          key={d}
+          className={`eq-bar w-[3px] rounded-full ${color}`}
+          style={{ animationDelay: `${d}s` }}
+        />
+      ))}
+    </span>
+  );
 }
 
-const songs: Song[] = [
-  {
-    id: "1",
-    title: "Too Much",
-    description:
-      "A cosmic journey through raw emotions and stellar beats. This track showcases the artist's ability to blend street narratives with otherworldly production, creating an atmosphere that's both grounded and transcendent.",
-    spotifyUrl:
-      "https://open.spotify.com/track/1EVFM1UupPNkM4KnAd7ack?si=qErNe2GMRnuDXZ9Ho4r7NA&nd=1&dlsi=9742a84ab2574fb8",
-    thumbnail:
-      "https://res.cloudinary.com/diml90c1y/image/upload/v1758331649/7bb10b39-e1c9-4538-8619-b29984e2c8a1_aqhlzn.jpg",
-    duration: "3:42",
-    releaseDate: "2024",
-    genre: "Hip-Hop",
-    plays: "15.2K",
-    platform: "spotify",
-  },
-  {
-    id: "2",
-    title: "UP",
-    description:
-      "Unapologetic and fierce, this track embodies the raw energy that defines the artist's sound. With hard-hitting lyrics and an infectious beat, it's a statement piece that demands attention and respect.",
-    spotifyUrl:
-      "https://open.spotify.com/track/3ZcVETMrjQf42lWs3WBmwe?si=meOMd44HRt2S6SqdNm3NwQ&nd=1&dlsi=b42496bf4b1d4eac",
-    thumbnail:
-      "https://res.cloudinary.com/diml90c1y/image/upload/v1758593360/WhatsApp_Image_2025-09-06_at_14.54.45_d7ff1500_pxyd7m.jpg",
-    duration: "2:58",
-    releaseDate: "2024",
-    genre: "Trap",
-    plays: "22.8K",
-    platform: "spotify",
-  },
-  {
-    id: "3",
-    title: "PXINT",
-    description:
-      "A declaration of serious intent and unwavering dedication. This track perfectly captures the essence of the grind mentality, delivering powerful verses over a commanding instrumental that leaves no doubt about commitment to excellence.",
-    spotifyUrl:
-      "https://open.spotify.com/track/7q30RruL77IO3zn4v0sgvB?si=Dmo7sqlDQ0qZ9o5V_J3aaA&nd=1&dlsi=4c20c9dffb264a35",
-    thumbnail:
-      "https://res.cloudinary.com/diml90c1y/image/upload/v1758593339/WhatsApp_Image_2025-09-06_at_14.54.44_2911c722_iiogdq.jpg",
-    duration: "4:15",
-    releaseDate: "2024",
-    genre: "Hip-Hop",
-    plays: "31.5K",
-    platform: "spotify",
-  },
-  {
-    id: "4",
-    title: "TRUST THE PROCESS",
-    description:
-      "A motivational anthem that speaks to perseverance and faith in the journey. This track combines introspective lyrics with a powerful beat, creating an inspiring message about staying true to your path despite obstacles.",
-    spotifyUrl:
-      "https://open.spotify.com/track/6r8rMHc5AOKyVS0ECjJWIz?si=fcU2O8HoSq21YF1EJ5lJSw&nd=1&dlsi=21ad7602ae644917",
-    thumbnail:
-      "https://res.cloudinary.com/diml90c1y/image/upload/v1758593349/WhatsApp_Image_2025-09-06_at_14.54.44_a12d514b_plg7wm.jpg",
-    duration: "3:28",
-    releaseDate: "2024",
-    genre: "Hip-Hop",
-    plays: "18.7K",
-    platform: "spotify",
-  },
-]
-
 export default function OutNowSection() {
-  const [hoveredSong, setHoveredSong] = useState<string | null>(null)
+  const [active, setActive] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const playerRef = useRef<HTMLDivElement>(null);
+  const song = SONGS[active];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        ease: [0.25, 0.46, 0.45, 0.94],
-      },
-    },
-  }
-
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  }
+  const selectSong = (i: number) => {
+    setActive(i);
+    setPlaying(true);
+    playerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   return (
-    <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 bg-gradient-to-br from-black  to-black relative overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        {/* Primary floating gradient - larger and more prominent */}
-        <motion.div
-          className="absolute top-1/4 right-1/4 w-80 h-80 sm:w-96 sm:h-96 md:w-[500px] md:h-[500px] bg-gradient-to-r from-purple-900/80 via-purple-900/90 to-purple-700/40 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.4, 0.7, 0.4],
-            x: [0, 40, 0],
-            y: [0, -30, 0],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-          }}
-        />
-        {/* Secondary floating gradient - darker purple */}
-        <motion.div
-          className="absolute bottom-1/4 left-1/4 w-72 h-72 sm:w-80 sm:h-80 md:w-[450px] md:h-[450px] bg-gradient-to-r from-purple-900/35 via-purple-800/25 to-purple-950/35 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 0.9, 1.2],
-            opacity: [0.5, 0.8, 0.5],
-            x: [0, -35, 0],
-            y: [0, 35, 0],
-          }}
-          transition={{
-            duration: 14,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "easeInOut",
-            delay: 2,
+    <section
+      className={`${body.className} relative isolate overflow-hidden bg-[#0b0910] py-20 text-white sm:py-24 lg:py-32`}
+    >
+      {/* ---------- BACKGROUND ---------- */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -top-40 right-[-10%] h-[34rem] w-[34rem] rounded-full bg-violet-700/25 blur-[140px]" />
+        <div className="absolute bottom-[-10rem] left-[-10%] h-[30rem] w-[30rem] rounded-full bg-fuchsia-600/15 blur-[140px]" />
+        <div
+          className="absolute inset-0 opacity-[0.035]"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px)",
+            backgroundSize: "64px 64px",
+            maskImage: "radial-gradient(ellipse at top, black 20%, transparent 70%)",
+            WebkitMaskImage: "radial-gradient(ellipse at top, black 20%, transparent 70%)",
           }}
         />
-        {/* Tertiary accent gradient */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-gradient-to-r from-purple-500/25 to-purple-700/25 rounded-full blur-2xl"
-          animate={{
-            scale: [0.8, 1.4, 0.8],
-            opacity: [0.3, 0.6, 0.3],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 20,
-            repeat: Number.POSITIVE_INFINITY,
-            ease: "linear",
-          }}
-        />
-
-        {/* Grid overlay */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(147,51,234,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(147,51,234,0.03)_1px,transparent_1px)] bg-[size:40px_40px] sm:bg-[size:60px_60px]" />
-
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-950/10 via-transparent to-purple-900/10" />
       </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <motion.div
-          className="text-center mb-12 sm:mb-16 md:mb-20"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={containerVariants}
-        >
-          <motion.div
-            className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-gradient-to-r from-purple-600/20 via-purple-500/15 to-purple-700/20 backdrop-blur-xl border border-purple-500/30 shadow-lg shadow-purple-600/20 mb-6 sm:mb-8"
-            variants={itemVariants}
-          >
-            <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full animate-pulse shadow-sm shadow-purple-400/50" />
-            <Music className="w-4 h-4 sm:w-5 sm:h-5 text-purple-300" />
-            <span className="text-xs sm:text-sm font-semibold text-white/95 tracking-wide">Latest Releases</span>
-            <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-gradient-to-r from-purple-600 to-purple-400 rounded-full animate-pulse shadow-sm shadow-purple-600/50" />
-          </motion.div>
-
-          <motion.h2
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black mb-6 sm:mb-8 tracking-tight relative"
-            variants={itemVariants}
-          >
-            <span className="text-white drop-shadow-2xl">OUT</span>{" "}
-            <span className="relative inline-block">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 via-purple-400 to-purple-500 drop-shadow-2xl">
-                NOW
-              </span>
-              <span className="absolute inset-0 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 blur-sm opacity-70">
-                NOW
-              </span>
-              <span className="absolute inset-0 text-transparent bg-clip-text bg-gradient-to-r from-purple-500 via-purple-600 to-purple-700 blur-lg opacity-40">
-                NOW
-              </span>
-            </span>
-          </motion.h2>
-
-          <motion.p
-            className="text-base sm:text-lg md:text-xl lg:text-2xl text-white/80 max-w-4xl mx-auto leading-relaxed font-medium px-4"
-            variants={itemVariants}
-          >
-            Experience the latest from Yung's musical journey.
-            <br className="hidden sm:block" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-purple-500 font-semibold drop-shadow-sm">
-              Each track tells a story of dedication, passion, and street elegance.
-            </span>
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={containerVariants}
-        >
-          {songs.map((song, index) => (
-            <motion.div
-              key={song.id}
-              className="group relative"
-              variants={cardVariants}
-              onHoverStart={() => setHoveredSong(song.id)}
-              onHoverEnd={() => setHoveredSong(null)}
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* ---------- HEADER ---------- */}
+        <motion.div {...inView} variants={stagger} className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <motion.span
+              variants={fadeUp}
+              className={`${display.className} inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-violet-300 sm:text-[11px]`}
             >
-              <Link
-                href={song.platform === "youtube" ? song.youtubeUrl! : song.spotifyUrl!}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <motion.div
-                  className="relative h-96 md:h-[28rem] lg:h-96 rounded-2xl overflow-hidden cursor-pointer shadow-2xl shadow-purple-950/60 border border-purple-500/20 group-hover:border-purple-400/40 transition-all duration-300"
-                  whileHover={{ scale: 1.02, y: -8 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                >
-                  <div className="absolute -inset-0.5 bg-gradient-to-r from-purple-600/0 via-purple-500/0 to-purple-600/0 group-hover:from-purple-600/20 group-hover:via-purple-500/20 group-hover:to-purple-600/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-all duration-500 -z-10" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-fuchsia-400" />
+              Latest Releases
+            </motion.span>
 
-                  <div className="absolute inset-0">
-                    <img
-                      src={song.thumbnail || "/placeholder.svg?height=600&width=400&query=music album cover"}
-                      alt={`${song.title} cover art`}
-                      className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:brightness-125 group-hover:contrast-125 group-hover:saturate-150 brightness-75 contrast-75 saturate-50"
-                    />
+            <motion.h2
+              variants={fadeUp}
+              className={`${display.className} mt-5 text-[clamp(2.75rem,11vw,6.5rem)] font-black uppercase leading-[0.9] tracking-[-0.03em]`}
+            >
+              Out{" "}
+              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
+                Now.
+              </span>
+            </motion.h2>
 
-                    <div className="absolute inset-0 bg-black/50 group-hover:bg-black/20 transition-all duration-700" />
+            <motion.p variants={fadeUp} className="mt-5 text-base leading-relaxed text-violet-100/65 sm:text-lg">
+              The latest from Yung Ravage. Every track is a story of dedication, passion and purpose. Press play
+              right here.
+            </motion.p>
+          </div>
 
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
-                  </div>
-
-                  <div className="absolute inset-0 z-10 p-6 flex flex-col justify-between">
-                    <div className="flex items-start justify-between">
-                      <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-700 rounded-xl flex items-center justify-center shadow-lg shadow-purple-600/50">
-                          <span className="text-white font-bold text-sm">{index + 1}</span>
-                        </div>
-                        <span className="px-3 py-1 bg-purple-500/20 backdrop-blur-sm rounded-full text-xs font-medium text-white border border-purple-400/30">
-                          {song.genre}
-                        </span>
-                      </div>
-
-                      <motion.div
-                        className="w-6 h-6 bg-gradient-to-r from-purple-500 to-purple-700 rounded-full flex items-center justify-center shadow-lg shadow-purple-600/50"
-                        animate={{
-                          y: hoveredSong === song.id ? [-2, 2, -2] : 0,
-                          rotate: hoveredSong === song.id ? [0, 180, 360] : 0,
-                        }}
-                        transition={{
-                          duration: 2,
-                          repeat: hoveredSong === song.id ? Number.POSITIVE_INFINITY : 0,
-                          ease: "easeInOut",
-                        }}
-                      >
-                        <Music className="w-3 h-3 text-white" />
-                      </motion.div>
-                    </div>
-
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <motion.div
-                        className="w-16 h-16 bg-purple-500/30 backdrop-blur-md rounded-full flex items-center justify-center border border-purple-400/50 shadow-2xl shadow-purple-600/50 opacity-0 group-hover:opacity-100 transition-all duration-300"
-                        whileHover={{ scale: 1.1 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <Play className="w-7 h-7 text-white ml-1" />
-                      </motion.div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="flex items-center gap-3 text-white/70 text-sm">
-                        <span className="flex items-center gap-1">
-                          <Clock className="w-3 h-3" />
-                          {song.duration}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <TrendingUp className="w-3 h-3" />
-                          {song.plays}
-                        </span>
-                      </div>
-
-                      <h3 className="text-xl md:text-2xl font-bold text-white leading-tight group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-300 group-hover:to-purple-500 transition-all duration-300">
-                        {song.title}
-                      </h3>
-
-                      <p className="text-white/80 text-sm leading-relaxed line-clamp-3 group-hover:text-white/90 transition-colors duration-300">
-                        {song.description}
-                      </p>
-
-                      <Button className="w-full bg-gradient-to-r from-purple-600/90 to-purple-500/90 hover:from-purple-600 hover:to-purple-500 border-purple-500/30 shadow-purple-600/30 group-hover:shadow-purple-500/50 text-white font-semibold py-3 text-sm rounded-xl transition-all duration-300 backdrop-blur-sm border shadow-lg">
-                        <Play className="w-4 h-4 mr-2" />
-                        Listen on Spotify
-                        <ExternalLink className="w-4 h-4 ml-2" />
-                      </Button>
-                    </div>
-                  </div>
-                </motion.div>
-              </Link>
-            </motion.div>
-          ))}
+          <motion.a
+            variants={fadeUp}
+            href={CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex w-fit shrink-0 items-center gap-2.5 rounded-xl border border-violet-400/30 bg-white/[0.03] px-5 py-3 text-sm font-semibold text-violet-200 backdrop-blur-md transition-all duration-300 hover:border-violet-300/60 hover:bg-violet-500/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+          >
+            <Youtube className="h-4 w-4" />
+            YouTube Channel
+            <ExternalLink className="h-3.5 w-3.5 opacity-70" />
+          </motion.a>
         </motion.div>
 
+        {/* ---------- FEATURED PLAYER ---------- */}
         <motion.div
-          className="text-center mt-12 sm:mt-16 md:mt-20"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-          variants={itemVariants}
+          {...inView}
+          variants={fadeUp}
+          ref={playerRef}
+          className="mt-12 grid overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/[0.01] shadow-[0_40px_120px_-40px_rgba(139,92,246,0.55)] sm:mt-14 lg:grid-cols-[1.6fr_1fr]"
         >
-          <div className="bg-gradient-to-r from-purple-600/15 via-purple-500/10 to-purple-700/15 backdrop-blur-xl border border-purple-500/20 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 max-w-4xl mx-auto shadow-2xl shadow-purple-950/40">
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-3 sm:mb-4">
-              More Music Coming Soon
-            </h3>
-            <p className="text-white/70 text-sm sm:text-base lg:text-lg mb-6 sm:mb-8 max-w-2xl mx-auto leading-relaxed">
-              Stay tuned for more releases from Yung. Follow on social media to be the first to know when new tracks
-              drop.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+          {/* Video */}
+          <div className="relative aspect-video bg-black">
+            {playing ? (
+              <iframe
+                key={song.id}
+                src={embed(song.id)}
+                title={`${song.title} by ${ARTIST}`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                aria-label={`Play ${song.title}`}
+                className="group absolute inset-0 h-full w-full"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={thumb(song.id)}
+                  alt={`${song.title} cover`}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/30" />
+                <span className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 shadow-[0_10px_40px_-5px_rgba(192,38,211,0.8)] transition-transform duration-300 group-hover:scale-110 sm:h-20 sm:w-20">
+                  <span className="absolute inset-0 animate-ping rounded-full bg-fuchsia-500/30" />
+                  <Play className="ml-1 h-7 w-7 fill-white text-white sm:h-8 sm:w-8" />
+                </span>
+              </button>
+            )}
+          </div>
+
+          {/* Info */}
+          <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={song.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: 0.35 }}
+              >
+                <p
+                  className={`${display.className} flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-violet-300 sm:text-[11px]`}
+                >
+                  {playing ? <Equalizer /> : <Disc3 className="h-3.5 w-3.5" />}
+                  {playing ? "Now Playing" : active === 0 ? "Featured Release" : `Track ${String(active + 1).padStart(2, "0")}`}
+                </p>
+                <h3
+                  className={`${display.className} mt-4 text-[clamp(1.75rem,5vw,2.75rem)] font-black leading-[1.05] tracking-tight`}
+                >
+                  {song.title}
+                </h3>
+                <p className="mt-2 text-base text-violet-300/80">{ARTIST}</p>
+              </motion.div>
+            </AnimatePresence>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+              <button
+                type="button"
+                onClick={() => setPlaying(true)}
+                className={`${display.className} inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider shadow-[0_10px_40px_-10px_rgba(139,92,246,0.8)] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400`}
+              >
+                <Play className="h-4 w-4 fill-white" />
+                Play Here
+              </button>
               <a
-                href="https://open.spotify.com/track/1EVFM1UupPNkM4KnAd7ack?si=qErNe2GMRnuDXZ9Ho4r7NA&nd=1&dlsi=9742a84ab2574fb8"
+                href={watch(song.id)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white font-semibold px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl text-sm sm:text-base inline-block shadow-lg shadow-purple-600/40 transition-all duration-300"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold transition-all duration-300 hover:border-white/40 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
               >
-                Follow on Spotify
+                Watch on YouTube
+                <ExternalLink className="h-4 w-4" />
               </a>
             </div>
           </div>
         </motion.div>
+
+        {/* ---------- TRACK LIST ---------- */}
+        <div className="mt-16 flex items-center justify-between sm:mt-20">
+          <h3 className={`${display.className} text-lg font-bold sm:text-xl`}>All Tracks</h3>
+          <span className="text-sm text-white/45">{SONGS.length} releases</span>
+        </div>
+
+        <motion.ul
+          {...inView}
+          variants={stagger}
+          className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
+        >
+          {SONGS.map((s, i) => {
+            const isActive = i === active;
+            return (
+              <motion.li key={s.id} variants={fadeUp}>
+                <button
+                  type="button"
+                  onClick={() => selectSong(i)}
+                  aria-label={`Play ${s.title}`}
+                  className={`group relative flex w-full flex-row items-center gap-4 rounded-2xl border p-3 text-left transition-all duration-500 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 sm:flex-col sm:items-stretch sm:gap-0 sm:hover:-translate-y-1.5
+                    ${
+                      isActive
+                        ? "border-violet-400/50 bg-gradient-to-b from-violet-500/15 to-fuchsia-500/5 shadow-[0_20px_60px_-25px_rgba(139,92,246,0.7)]"
+                        : "border-white/[0.07] bg-gradient-to-b from-white/[0.06] to-white/[0.02] hover:border-violet-400/40 hover:shadow-[0_20px_60px_-20px_rgba(139,92,246,0.5)]"
+                    }`}
+                >
+                  {/* Thumbnail: square on mobile, 16:9 on larger screens */}
+                  <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-xl bg-[#16121f] min-[400px]:w-28 sm:aspect-video sm:w-full">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={thumb(s.id)}
+                      alt={`${s.title} cover`}
+                      loading="lazy"
+                      className="h-full w-full scale-[1.36] object-cover transition-transform duration-700 group-hover:scale-[1.46] sm:scale-100 sm:group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+
+                    <span
+                      className={`${display.className} absolute left-2.5 top-2.5 hidden rounded-md bg-black/50 px-2 py-1 text-[10px] font-semibold tracking-widest text-white/80 backdrop-blur-md sm:block`}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+
+                    <span
+                      className={`absolute bottom-1.5 right-1.5 flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 shadow-[0_8px_24px_-4px_rgba(192,38,211,0.7)] transition-all duration-500 sm:bottom-2.5 sm:right-2.5 sm:h-11 sm:w-11
+                        ${isActive ? "" : "md:translate-y-3 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100"}`}
+                    >
+                      {isActive && playing ? (
+                        <Equalizer color="bg-white" />
+                      ) : (
+                        <Play className="ml-0.5 h-4 w-4 fill-white text-white" />
+                      )}
+                    </span>
+                  </div>
+
+                  {/* Meta */}
+                  <div className="flex min-w-0 flex-1 flex-col justify-center pr-1 sm:px-1 sm:pb-1 sm:pt-4">
+                    <h4
+                      className={`${display.className} line-clamp-2 text-base font-semibold leading-snug tracking-tight sm:line-clamp-1 ${
+                        isActive ? "text-fuchsia-200" : "text-white"
+                      }`}
+                    >
+                      {s.title}
+                    </h4>
+                    <div className="mt-1.5 flex items-center justify-between gap-2">
+                      <p className="truncate text-sm text-violet-300/80">{ARTIST}</p>
+                      <Youtube
+                        aria-hidden
+                        className="h-4 w-4 shrink-0 text-white/35 transition-colors duration-300 group-hover:text-[#ff0033]"
+                      />
+                    </div>
+                  </div>
+                </button>
+              </motion.li>
+            );
+          })}
+        </motion.ul>
+
+        {/* ---------- CTA ---------- */}
+        <motion.div
+          {...inView}
+          variants={fadeUp}
+          className="relative mt-20 overflow-hidden rounded-3xl border border-violet-400/25 bg-gradient-to-br from-violet-700/30 via-[#14101d] to-fuchsia-700/20 px-6 py-12 text-center sm:mt-24 sm:px-12 sm:py-16"
+        >
+          <div aria-hidden className="absolute -top-24 left-1/2 h-60 w-[36rem] -translate-x-1/2 rounded-full bg-violet-500/25 blur-[100px]" />
+          <div className="relative">
+            <BellRing className="mx-auto h-8 w-8 text-violet-300" />
+            <h3 className={`${display.className} mt-5 text-[clamp(1.6rem,5.5vw,2.75rem)] font-black leading-tight tracking-tight`}>
+              More Music Coming Soon
+            </h3>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
+              New tracks drop on YouTube first. Subscribe and turn on notifications so you&apos;re the first to hear them.
+            </p>
+            <a
+              href={`${CHANNEL_URL}?sub_confirmation=1`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${display.className} mt-8 inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-7 py-4 text-sm font-semibold uppercase tracking-wider shadow-[0_10px_40px_-8px_rgba(139,92,246,0.7)] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400 sm:w-auto`}
+            >
+              <Youtube className="h-5 w-5" />
+              Subscribe on YouTube
+            </a>
+          </div>
+        </motion.div>
       </div>
+
+      <style>{`
+        @keyframes eqBounce { 0%,100% { height: 30%; } 50% { height: 100%; } }
+        .eq-bar { height: 30%; animation: eqBounce .9s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .eq-bar { animation: none; height: 70%; } }
+      `}</style>
     </section>
-  )
+  );
 }

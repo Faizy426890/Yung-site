@@ -1,413 +1,250 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { useInView } from "react-intersection-observer"
-import { Music, Heart, Sparkles, Award, Users, TrendingUp } from "lucide-react"
+import { motion, type Variants } from "framer-motion";
+import { Unbounded, DM_Sans } from "next/font/google";
+import { Music, Heart, Sparkles, Users, TrendingUp, Quote, ArrowUpRight } from "lucide-react";
+import MusicSection from "./MusicSection";
+
+const display = Unbounded({ subsets: ["latin"], weight: ["600", "700", "800", "900"], display: "swap" });
+const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
+
+const PORTRAIT =
+  "https://img.magnific.com/premium-photo/silhouette-rap-singer-performing-stage-bright-blue-background-with-hip-hop-artist-performing-concert-night-club_1162141-5543.jpg?semt=ais_hybrid&w=740&q=80";
+const INSET =
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQh_x56AEfBbFL62BprM7_QESjGfF_hRAgoe42Z4w12bg&s=10";
+const YOUTUBE = "https://www.youtube.com/channel/UCNKynbHhfQq58XWygZAfQlQ";
+
+const VALUES = [
+  "Legacy & Family",
+  "Artistic Excellence",
+  "Spreading Positivity",
+  "Empowering Others",
+  "Authentic Expression",
+  "Community Impact",
+];
+
+const STATS = [
+  { label: "Years Active", value: "10+", icon: TrendingUp },
+  { label: "Projects", value: "50+", icon: Music },
+  { label: "Global Reach", value: "1M+", icon: Users },
+  { label: "Impact", value: "∞", icon: Heart },
+];
+
+const fadeUp: Variants = {
+  hidden: { opacity: 0, y: 32 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
+};
+const stagger: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.12 } },
+};
+const inView = { initial: "hidden", whileInView: "show", viewport: { once: true, amount: 0.2 } } as const;
 
 export default function AboutSection() {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  })
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2,
-      },
-    },
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
-    },
-  }
-
-  const floatVariants = {
-    animate: {
-      y: [-10, 10, -10],
-      transition: { duration: 6, repeat: Infinity, ease: "easeInOut" }
-    }
-  }
-
   return (
-    <section id="about" className="relative min-h-screen w-full overflow-hidden bg-black">
-      {/* Full Background Theme Image with Advanced Overlays */}
-      <div className="absolute inset-0">
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15"
-          style={{
-            backgroundImage: "url('https://images.unsplash.com/photo-1508973379184-7517410fb0bc?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cmFwJTIwY29uY2VydHxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000)",
-            filter: "brightness(0.8) contrast(1.2)"
-          }}
-        />
-        
-        {/* Multiple Dark Gradient Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black via-black/95 to-black" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-transparent to-black/90" />
-        <div className="absolute inset-0 bg-gradient-to-t from-purple-950/20 via-transparent to-transparent" />
-      </div>
+    <>
+      {/* ================= LEGACY ARTIST ================= */}
+      <section
+        id="about"
+        className={`${body.className} relative isolate overflow-hidden bg-[#0b0910] pb-16 pt-20 text-white sm:pt-24 lg:pb-24 lg:pt-32`}
+      >
+        {/* Background */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute -left-40 top-20 h-[30rem] w-[30rem] rounded-full bg-violet-700/20 blur-[140px]" />
+          <div className="absolute -right-40 bottom-0 h-[32rem] w-[32rem] rounded-full bg-fuchsia-600/10 blur-[140px]" />
+          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+        </div>
 
-      {/* Animated Purple Gradient Orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.25, 0.45, 0.25],
-            x: [0, 60, 0],
-            y: [0, 40, 0],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-purple-600/30 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.4, 1],
-            opacity: [0.2, 0.4, 0.2],
-            x: [0, -50, 0],
-            y: [0, 50, 0],
-          }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-          className="absolute top-1/3 -right-32 w-[700px] h-[700px] bg-purple-700/25 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.15, 0.35, 0.15],
-            x: [0, 40, 0],
-            y: [0, -40, 0],
-          }}
-          transition={{ duration: 14, repeat: Infinity, ease: "easeInOut", delay: 3 }}
-          className="absolute bottom-0 left-1/4 w-[650px] h-[650px] bg-purple-800/20 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1, 1.35, 1],
-            opacity: [0.1, 0.3, 0.1],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-900/15 rounded-full blur-3xl"
-        />
-      </div>
-
-      {/* Grid Pattern Overlay */}
-      <div className="absolute inset-0 opacity-[0.02]" style={{
-        backgroundImage: `linear-gradient(rgba(147, 51, 234, 0.3) 1px, transparent 1px),
-                         linear-gradient(90deg, rgba(147, 51, 234, 0.3) 1px, transparent 1px)`,
-        backgroundSize: '50px 50px'
-      }} />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-28">
-        <motion.div
-          ref={ref}
-          variants={containerVariants}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="space-y-20"
-        >
-          {/* Hero Header */}
-          <motion.div variants={itemVariants} className="text-center space-y-6 max-w-4xl mx-auto">
-            <motion.div
-              variants={floatVariants}
-              animate="animate"
-              className="inline-block"
+        <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+          {/* ---------- Header ---------- */}
+          <motion.div {...inView} variants={stagger} className="max-w-4xl">
+            <motion.span
+              variants={fadeUp}
+              className={`${display.className} inline-flex items-center gap-2 rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-violet-300 sm:text-[11px]`}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-600/10 border border-purple-500/30 backdrop-blur-xl">
-                <Sparkles className="w-4 h-4 text-purple-400" />
-                <span className="text-sm font-medium text-purple-300">Legacy Artist</span>
-              </div>
-            </motion.div>
+              <Sparkles className="h-3.5 w-3.5" />
+              Legacy Artist
+            </motion.span>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-tight">
-              The Art{" "}
-              <span className="relative inline-block">
-                <span className="bg-gradient-to-r from-purple-400 via-purple-500 to-purple-600 bg-clip-text text-transparent">
-                  Robert Bernard
-                </span>
-                <motion.div
-                  className="absolute -inset-2 bg-gradient-to-r from-purple-600/20 to-purple-900/20 rounded-lg blur-2xl -z-10"
-                  animate={{ opacity: [0.3, 0.6, 0.3] }}
-                  transition={{ duration: 3, repeat: Infinity }}
-                />
+            <motion.h2
+              variants={fadeUp}
+              className={`${display.className} mt-5 text-[clamp(2.25rem,8.5vw,5.5rem)] font-black leading-[0.95] tracking-[-0.03em]`}
+            >
+              The Art of{" "}
+              <span className="bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent">
+                Robert Bernard.
               </span>
-            </h1>
-            
-            <p className="text-xl md:text-2xl text-gray-300 leading-relaxed">
-              A Journey of Legacy, Art, and Positivity
-            </p>
+            </motion.h2>
+
+            <motion.p variants={fadeUp} className="mt-5 max-w-2xl text-base leading-relaxed text-violet-100/65 sm:text-lg">
+              A journey of legacy, art and positivity, from Atlanta, Georgia to Detroit, Michigan.
+            </motion.p>
           </motion.div>
 
-          {/* Main Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
-            {/* Left: Bio Content */}
-            <motion.div variants={itemVariants} className="space-y-8">
-              <div className="group relative backdrop-blur-2xl bg-gradient-to-br from-black/80 to-purple-950/20 border border-purple-500/30 rounded-3xl p-8 md:p-10 hover:border-purple-500/60 transition-all duration-500 shadow-2xl">
-                {/* Glow Effect */}
-                <div className="absolute -inset-[1px] bg-gradient-to-r from-purple-600/0 via-purple-600/50 to-purple-600/0 rounded-3xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 -z-10" />
-                
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 rounded-xl bg-purple-600/20 border border-purple-500/30">
-                    <Music className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-bold text-white">The Artist</h2>
-                </div>
+          {/* ---------- Main grid ---------- */}
+          <div className="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+            {/* Photo composition */}
+            <motion.div {...inView} variants={fadeUp} className="relative mx-auto w-full max-w-md lg:max-w-none">
+              <div className="group relative aspect-[4/5] overflow-hidden rounded-3xl border border-white/10 bg-[#16121f] shadow-[0_40px_100px_-40px_rgba(139,92,246,0.6)]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={PORTRAIT}
+                  alt="Robert Bernard"
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0910] via-[#0b0910]/10 to-transparent" />
+                <div className="absolute inset-0 bg-violet-900/20 mix-blend-multiply" />
 
-                <div className="space-y-5 text-gray-200 leading-relaxed">
-                  <p className="text-base md:text-lg">
-                    Born in Atlanta, Georgia and raised in Detroit, Michigan, Robert Bernard is more than just an
-                    artist—he's a visionary with a purpose. His journey is rooted in the desire to create lasting
-                    impact, not just for himself, but for generations to come.
+                <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6">
+                  <p className={`${display.className} text-[10px] font-semibold uppercase tracking-[0.25em] text-violet-300`}>
+                    The Visionary
                   </p>
-
-                  <div className="relative p-5 rounded-2xl bg-purple-900/20 border border-purple-500/20">
-                    <Heart className="absolute top-3 left-3 w-5 h-5 text-purple-400/50" />
-                    <p className="text-base md:text-lg pl-8">
-                      <span className="text-purple-300 font-semibold block mb-2">
-                        "I want to just leave a legacy for my daughter to live by."
-                      </span>
-                      This philosophy drives everything Robert does. He's committed to leaving a stamp on the world as a
-                      mogul artist—one who doesn't just create music, but spreads light and positivity through every note.
-                    </p>
-                  </div>
-
-                  <p className="text-base md:text-lg">
-                    As an artist that spreads light and positivity, Robert Bernard is dedicated to giving people the
-                    motivation to achieve what they want from life. His music is a beacon of hope, his presence an
-                    inspiration, and his legacy a testament to the power of purpose-driven artistry.
-                  </p>
+                  <p className={`${display.className} mt-1.5 text-xl font-bold sm:text-2xl`}>Crafting Legacy Through Music</p>
                 </div>
+              </div>
 
-                <div className="mt-8 pt-8 border-t border-purple-500/20">
-                  <h3 className="text-xl font-bold text-white mb-5 flex items-center gap-2">
-                    <Award className="w-5 h-5 text-purple-400" />
-                    Core Values
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {[
-                      "Legacy & Family",
-                      "Artistic Excellence",
-                      "Spreading Positivity",
-                      "Empowering Others",
-                      "Authentic Expression",
-                      "Community Impact"
-                    ].map((value, idx) => (
-                      <motion.div
-                        key={idx}
-                        whileHover={{ x: 5 }}
-                        className="flex items-center gap-3 text-gray-300 p-3 rounded-lg bg-purple-900/10 hover:bg-purple-900/20 transition-colors border border-purple-500/10 hover:border-purple-500/30"
-                      >
-                        <div className="w-2 h-2 bg-gradient-to-r from-purple-400 to-purple-600 rounded-full" />
-                        <span className="text-sm font-medium">{value}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
+              {/* Inset photo, desktop/tablet only so mobile stays clean */}
+              <div className="absolute -bottom-8 -right-6 hidden aspect-square w-40 overflow-hidden rounded-2xl border-4 border-[#0b0910] shadow-2xl sm:block lg:-right-10 lg:w-48">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={INSET} alt="Robert Bernard in the studio" loading="lazy" className="h-full w-full object-cover" />
+              </div>
+
+              {/* Floating badge */}
+              <div className="absolute -top-4 left-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0b0910]/80 px-3.5 py-2 backdrop-blur-xl sm:left-6">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-fuchsia-400" />
+                <span className="text-xs font-medium text-white/85">Atlanta · Detroit</span>
               </div>
             </motion.div>
 
-            {/* Right: Theme Image & Additional Info */}
-            <motion.div variants={itemVariants} className="space-y-8">
-              {/* Main Theme Image */}
-              <div className="group relative">
-                <div className="relative h-[400px] md:h-[550px] rounded-3xl overflow-hidden">
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                    style={{
-                      backgroundImage: "url('https://images.unsplash.com/photo-1508973379184-7517410fb0bc?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8cmFwJTIwY29uY2VydHxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000')"
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                  
-                  {/* Border */}
-                  <div className="absolute inset-0 border-2 border-purple-500/40 rounded-3xl group-hover:border-purple-400/60 transition-colors duration-500" />
-                  
-                  {/* Glow Effect */}
-                  <div className="absolute -inset-1 bg-gradient-to-r from-purple-600/30 via-purple-700/30 to-purple-900/30 rounded-3xl blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
-                  
-                  {/* Content Overlay */}
-                  <div className="absolute bottom-0 left-0 right-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <h3 className="text-2xl font-bold text-white mb-2">The Visionary</h3>
-                    <p className="text-gray-300 text-sm">Crafting Legacy Through Music</p>
-                  </div>
-                </div>
-              </div>
+            {/* Story */}
+            <motion.div {...inView} variants={stagger} className="flex flex-col justify-center">
+              <motion.h3
+                variants={fadeUp}
+                className={`${display.className} flex items-center gap-3 text-2xl font-bold sm:text-3xl`}
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/15">
+                  <Music className="h-5 w-5 text-violet-300" />
+                </span>
+                The Artist
+              </motion.h3>
 
-              {/* Quick Stats Cards */}
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { icon: TrendingUp, label: "Years Active", value: "10+", color: "purple" },
-                  { icon: Music, label: "Projects", value: "50+", color: "purple" },
-                ].map((stat, idx) => (
-                  <motion.div
-                    key={idx}
-                    whileHover={{ y: -5 }}
-                    className="relative backdrop-blur-2xl bg-gradient-to-br from-black/80 to-purple-950/20 border border-purple-500/30 rounded-2xl p-6 hover:border-purple-500/60 transition-all duration-300 shadow-xl group"
-                  >
-                    <stat.icon className="w-8 h-8 text-purple-400 mb-3" />
-                    <p className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
-                      {stat.value}
-                    </p>
-                    <p className="text-sm text-gray-400 mt-1">{stat.label}</p>
-                    
-                    {/* Glow on hover */}
-                    <div className="absolute -inset-[1px] bg-gradient-to-r from-purple-600/0 via-purple-600/50 to-purple-600/0 rounded-2xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 -z-10" />
-                  </motion.div>
-                ))}
-              </div>
+              <motion.p variants={fadeUp} className="mt-6 text-base leading-relaxed text-white/75 sm:text-lg">
+                Born in Atlanta, Georgia and raised in Detroit, Michigan, Robert Bernard is more than an artist. He&apos;s a
+                visionary with a purpose, driven to create lasting impact not just for himself, but for generations to
+                come.
+              </motion.p>
+
+              {/* Pull quote */}
+              <motion.figure
+                variants={fadeUp}
+                className="relative mt-8 overflow-hidden rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-600/15 via-fuchsia-600/5 to-transparent p-6 sm:p-7"
+              >
+                <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-violet-500 to-fuchsia-500" />
+                <Quote className="h-7 w-7 text-violet-400/60" />
+                <blockquote className={`${display.className} mt-3 text-lg font-semibold leading-snug sm:text-xl`}>
+                  I want to just leave a legacy for my daughter to live by.
+                </blockquote>
+                <figcaption className="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">
+                  That philosophy drives everything he does: leaving a stamp on the world as a mogul artist who spreads
+                  light and positivity through every note.
+                </figcaption>
+              </motion.figure>
+
+              <motion.p variants={fadeUp} className="mt-8 text-base leading-relaxed text-white/75 sm:text-lg">
+                His music gives people the motivation to achieve what they want from life: a beacon of hope, and proof
+                of what purpose-driven artistry can do.
+              </motion.p>
+
+              {/* Core values */}
+              <motion.div variants={fadeUp} className="mt-9">
+                <p className={`${display.className} text-[11px] font-semibold uppercase tracking-[0.25em] text-violet-300`}>
+                  Core Values
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-2.5">
+                  {VALUES.map((v) => (
+                    <li
+                      key={v}
+                      className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-white/80 transition-colors duration-300 hover:border-violet-400/40 hover:bg-violet-500/10 hover:text-white"
+                    >
+                      {v}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
             </motion.div>
           </div>
 
-          {/* Gallery Section */}
-          <motion.div variants={itemVariants} className="space-y-8">
-            <div className="text-center space-y-3">
-              <h2 className="text-4xl md:text-5xl font-bold text-white">Journey Captured</h2>
-              <p className="text-gray-400">Moments that define the legacy</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {[
-                {
-                  src: "https://res.cloudinary.com/diml90c1y/image/upload/v1760915727/PHOTO-2025-10-15-14-11-53_eszsbl.jpg",
-                  alt: "Robert Bernard - Moment 1",
-                  title: "The Artist at Work",
-                  desc: "Creating magic in the studio"
-                },
-                {
-                  src: "https://res.cloudinary.com/diml90c1y/image/upload/v1760915750/PHOTO-2025-10-15-14-11-58_svk5uu.jpg",
-                  alt: "Robert Bernard - Moment 2",
-                  title: "Creative Expression",
-                  desc: "Living the artistic vision"
-                },
-              ].map((image, idx) => (
-                <motion.div
-                  key={idx}
-                  whileHover={{ y: -10 }}
-                  className="group relative h-96 rounded-2xl overflow-hidden"
-                >
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                    style={{ backgroundImage: `url('${image.src}')` }}
-                  />
-                  
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
-                  
-                  {/* Content */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                    <h3 className="text-2xl font-bold text-white mb-2">{image.title}</h3>
-                    <p className="text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
-                      {image.desc}
-                    </p>
-                  </div>
-
-                  {/* Border & Glow */}
-                  <div className="absolute inset-0 border-2 border-purple-500/30 rounded-2xl group-hover:border-purple-400/60 transition-colors duration-500" />
-                  <div className="absolute -inset-1 bg-gradient-to-r from-purple-600/20 via-purple-700/20 to-purple-900/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Enhanced Stats Section */}
-          <motion.div variants={itemVariants} className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {[
-              { label: "Years Active", value: "10+", icon: TrendingUp },
-              { label: "Projects", value: "50+", icon: Music },
-              { label: "Global Reach", value: "1M+", icon: Users },
-              { label: "Impact", value: "∞", icon: Heart },
-            ].map((stat, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ scale: 1.05, y: -5 }}
-                className="relative backdrop-blur-2xl bg-gradient-to-br from-black/80 to-purple-950/20 border border-purple-500/30 rounded-2xl p-6 text-center hover:border-purple-500/60 transition-all duration-300 shadow-xl group"
+          {/* ---------- Stats ---------- */}
+          <motion.ul
+            {...inView}
+            variants={stagger}
+            className="mt-20 grid grid-cols-2 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] lg:mt-24 lg:grid-cols-4"
+          >
+            {STATS.map((s, i) => (
+              <motion.li
+                key={s.label}
+                variants={fadeUp}
+                className={`group relative p-6 transition-colors duration-300 hover:bg-violet-500/[0.06] sm:p-8
+                  ${i % 2 === 1 ? "border-l border-white/10" : ""}
+                  ${i >= 2 ? "border-t border-white/10 lg:border-t-0" : ""}
+                  ${i === 2 ? "lg:border-l" : ""}`}
               >
-                <stat.icon className="w-8 h-8 text-purple-400 mx-auto mb-3" />
-                <p className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">
-                  {stat.value}
-                </p>
-                <p className="text-sm md:text-base text-gray-400 mt-2">{stat.label}</p>
-                
-                {/* Hover Glow */}
-                <div className="absolute -inset-[1px] bg-gradient-to-r from-purple-600/0 via-purple-600/50 to-purple-600/0 rounded-2xl opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 -z-10" />
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* CTA Section */}
-          <motion.div variants={itemVariants} className="text-center space-y-6">
-            <div className="relative backdrop-blur-2xl bg-gradient-to-br from-purple-900/40 to-purple-950/30 border border-purple-500/50 rounded-3xl p-10 md:p-12 hover:border-purple-400/70 transition-all duration-500 shadow-2xl group overflow-hidden">
-              {/* Animated Background Pattern */}
-              <motion.div
-                className="absolute inset-0 opacity-10"
-                animate={{
-                  backgroundPosition: ["0% 0%", "100% 100%"],
-                }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                style={{
-                  backgroundImage: `radial-gradient(circle at center, rgba(147, 51, 234, 0.3) 1px, transparent 1px)`,
-                  backgroundSize: '50px 50px'
-                }}
-              />
-              
-              {/* Glow Effect */}
-              <div className="absolute -inset-[2px] bg-gradient-to-r from-purple-600/30 via-purple-500/30 to-purple-600/30 rounded-3xl opacity-0 group-hover:opacity-100 blur-2xl transition-opacity duration-500 -z-10" />
-              
-              <div className="relative z-10">
-                <motion.div
-                  variants={floatVariants}
-                  animate="animate"
-                  className="inline-block mb-4"
+                <s.icon className="h-5 w-5 text-violet-400" />
+                <p
+                  className={`${display.className} mt-4 bg-gradient-to-r from-white to-violet-200 bg-clip-text text-3xl font-black text-transparent sm:text-4xl lg:text-5xl`}
                 >
-                  <Sparkles className="w-12 h-12 text-purple-400 mx-auto" />
-                </motion.div>
-                
-                <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
-                  Experience the Legacy
-                </h3>
-                <p className="text-gray-300 text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
-                  Join Robert Bernard on his journey of artistic excellence and positive impact. Discover music that
-                  inspires, motivates, and transforms.
+                  {s.value}
                 </p>
-                
-                <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="https://www.youtube.com/channel/UCNKynbHhfQq58XWygZAfQlQ"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/btn relative px-8 py-4 bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-500 hover:to-purple-600 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg hover:shadow-purple-600/50 overflow-hidden"
-                  >
-                    <span className="relative z-10 flex items-center justify-center gap-2">
-                      <Music className="w-5 h-5" />
-                      Listen Now
-                    </span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-purple-500 translate-y-full group-hover/btn:translate-y-0 transition-transform duration-300" />
-                  </motion.a>
-                  
-                  <motion.a
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    href="/about"
-                    className="px-8 py-4 backdrop-blur-xl bg-white/10 border-2 border-purple-500/50 hover:border-purple-400/70 hover:bg-white/20 text-white font-semibold rounded-xl transition-all duration-300 shadow-lg flex items-center justify-center gap-2"
-                  >
-                    <Sparkles className="w-5 h-5" />
-                    Learn More
-                  </motion.a>
-                </div>
-              </div>
+                <p className="mt-1.5 text-sm text-white/55">{s.label}</p>
+              </motion.li>
+            ))}
+          </motion.ul>
+        </div>
+      </section>
+
+      {/* ================= MUSIC (replaces Journey Captured) ================= */}
+      <MusicSection />
+
+      {/* ================= CTA ================= */}
+      <section className={`${body.className} bg-[#0b0910] px-5 pb-20 text-white sm:px-8 sm:pb-28 lg:px-12`}>
+        <motion.div
+          {...inView}
+          variants={fadeUp}
+          className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-violet-400/25 bg-gradient-to-br from-violet-700/30 via-[#14101d] to-fuchsia-700/20 px-6 py-14 text-center sm:px-12 sm:py-20"
+        >
+          <div aria-hidden className="absolute -top-24 left-1/2 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-violet-500/25 blur-[100px]" />
+          <div className="relative">
+            <Sparkles className="mx-auto h-9 w-9 text-violet-300" />
+            <h3 className={`${display.className} mt-5 text-[clamp(1.75rem,6vw,3.25rem)] font-black leading-tight tracking-tight`}>
+              Experience the Legacy
+            </h3>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/70 sm:text-lg">
+              Join Robert Bernard on his journey of artistic excellence and positive impact. Music that inspires,
+              motivates and transforms.
+            </p>
+
+            <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+              <a
+                href={YOUTUBE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${display.className} inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-7 py-4 text-sm font-semibold uppercase tracking-wider shadow-[0_10px_40px_-8px_rgba(139,92,246,0.7)] transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-fuchsia-400`}
+              >
+                <Music className="h-4 w-4" />
+                Listen Now
+              </a>
+              <a
+                href="/about"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/5 px-7 py-4 text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:border-white/50 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                Learn More
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
             </div>
-          </motion.div>
+          </div>
         </motion.div>
-      </div>
-    </section>
-  )
+      </section>
+    </>
+  );
 }
