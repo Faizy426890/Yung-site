@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { MenuIcon, X } from "lucide-react"
-import MusicSection from "./components/Music-Section"
+import MusicSection from "./components/Music-Section" 
 import ContactSection from "./components/contact-section"  
 import PortfolioSection from "./components/Portfolio"
 import AboutSection from "./components/About"
@@ -13,7 +13,7 @@ import OutNowSection from "./components/outnow-section"
 import ScruggleSection from "./components/ScruggleSection"
 import { useState, useEffect } from "react"   
 import SocialMedia from "./components/Links"
-import SocialSection from "./components/Social" 
+import SocialSection from "./components/Socials"
 import { Mail, Send, MapPin, Clock, Crown, Diamond, Mic } from "lucide-react"
 
 
@@ -222,7 +222,8 @@ export default function BlacRubyPortfolio() {
 </section> 
 
   <AboutSection/> 
-  <PortfolioSection/>
+  <PortfolioSection/> 
+  <SocialSection/>
       <ContactSection />
 
       {/* Footer */}
