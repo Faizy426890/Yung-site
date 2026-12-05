@@ -11,6 +11,7 @@ import AboutSection from "./components/About"
 import HeroSection from "./components/Hero-section"
 import OutNowSection from "./components/outnow-section"
 import ScruggleSection from "./components/ScruggleSection"
+import SiteAudio from "./components/SiteAudio"
 import { useState, useEffect } from "react"   
 import SocialMedia from "./components/Links"
 import SocialSection from "./components/Socials"
@@ -118,8 +119,10 @@ export default function BlacRubyPortfolio() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-white font-sans overflow-hidden relative">
-      {/* Checkered Background Pattern */}
+    <div className="min-h-screen bg-[#0b0910] text-white font-sans overflow-hidden relative">
+      {/* Entry screen + floating UP player (must be first) */}
+      <SiteAudio />
+
      <HeroSection/>  
      <ScruggleSection/>
    
