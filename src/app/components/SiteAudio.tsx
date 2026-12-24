@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Unbounded, DM_Sans } from "next/font/google";
+import { unbounded, dmSans } from "@/lib/fonts";
 import { Play, Pause, Volume2, VolumeX, ChevronDown, Music2 } from "lucide-react";
 
-const display = Unbounded({ subsets: ["latin"], weight: ["600", "700", "800", "900"], display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
+const display = unbounded;
+const body = dmSans;
 
 /* ---------------- CONTENT ---------------- */
 const SONG = {

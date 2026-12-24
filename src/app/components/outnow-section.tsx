@@ -2,11 +2,11 @@
 
 import { useRef, useState } from "react";
 import { motion, AnimatePresence, type Variants } from "framer-motion";
-import { Unbounded, DM_Sans } from "next/font/google";
+import { unbounded, dmSans } from "@/lib/fonts";
 import { Play, ExternalLink, Disc3, Youtube, BellRing } from "lucide-react";
 
-const display = Unbounded({ subsets: ["latin"], weight: ["600", "700", "800", "900"], display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
+const display = unbounded;
+const body = dmSans;
 
 const ARTIST = "Yung Ravage";
 const CHANNEL_URL = "https://www.youtube.com/channel/UCNKynbHhfQq58XWygZAfQlQ";

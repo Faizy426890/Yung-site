@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { Unbounded, DM_Sans } from "next/font/google";
+import { unbounded, dmSans } from "@/lib/fonts";
 import { Music, Heart, Sparkles, Users, TrendingUp, Quote, ArrowUpRight } from "lucide-react";
 import MusicSection from "./MusicSection";
 
-const display = Unbounded({ subsets: ["latin"], weight: ["600", "700", "800", "900"], display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
+const display = unbounded;
+const body = dmSans;
 
 const PORTRAIT =
   "https://img.magnific.com/premium-photo/silhouette-rap-singer-performing-stage-bright-blue-background-with-hip-hop-artist-performing-concert-night-club_1162141-5543.jpg?semt=ais_hybrid&w=740&q=80";

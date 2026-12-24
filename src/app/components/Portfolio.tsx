@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, type Variants } from "framer-motion";
-import { Unbounded, DM_Sans, Mrs_Saint_Delafield } from "next/font/google";
+import { unbounded, dmSans, mrsSaintDelafield } from "@/lib/fonts";
 import { ArrowUpRight, Instagram, Youtube, CalendarCheck2, Disc3 } from "lucide-react";
 
-const display = Unbounded({ subsets: ["latin"], weight: ["600", "700", "800", "900"], display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
-const script = Mrs_Saint_Delafield({ subsets: ["latin"], weight: "400", display: "swap" });
+const display = unbounded;
+const body = dmSans;
+const script = mrsSaintDelafield;
 
 /* ------------------------------------------------------------------ */
 /*  CONTENT: edit everything here                                    */

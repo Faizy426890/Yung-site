@@ -1,9 +1,9 @@
 "use client";
 
-import { Unbounded, DM_Sans } from "next/font/google";
+import { unbounded, dmSans } from "@/lib/fonts";
 
-const display = Unbounded({ subsets: ["latin"], weight: ["600", "800", "900"], display: "swap" });
-const body = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], display: "swap" });
+const display = unbounded;
+const body = dmSans;
 
 const COVER =
   "https://res.cloudinary.com/fhf2q5rw/image/upload/v1796260516/WhatsApp_Image_2026-12-03_at_06.02.20.jpg";
