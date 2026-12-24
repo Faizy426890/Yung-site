@@ -174,3 +174,14 @@
       0 0 120px rgba(255, 0, 0, 0.3);
   }
 }
+
+/* Booking form: hide native date/time icons (custom icons are drawn instead) */
+.booking-picker::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  position: absolute;
+  right: 0;
+  width: 3rem;
+  height: 100%;
+  cursor: pointer;
+}
+.booking-picker:invalid::-webkit-datetime-edit { color: #8f86c4; }

@@ -2,10 +2,8 @@
 
 import { useState } from "react"
 import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Mail, Send, MapPin, Clock, Crown, Diamond, Mic } from "lucide-react"
+import { Mail, MapPin, Clock, Crown, Diamond, Mic } from "lucide-react"
+import BookingForm from "./BookingForm"
 import { sendContactEmail } from "@/lib/sendMail"
 import { toast, ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
@@ -33,7 +31,7 @@ export default function ContactSection() {
             border: "1px solid rgba(147, 51, 234, 0.3)",
           },
         })
-        const form = document.getElementById("contact-form") as HTMLFormElement
+        const form = document.getElementById("booking-form") as HTMLFormElement
         if (form) form.reset()
       } else {
         toast.error(result.message, {
@@ -321,122 +319,7 @@ export default function ContactSection() {
               viewport={{ once: true, amount: 0.3 }}
               variants={itemVariants}
             >
-              <div className="relative bg-black/50 backdrop-blur-2xl border border-purple-500/10 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 lg:p-16 shadow-2xl shadow-purple-500/5 hover:shadow-purple-500/15 transition-all duration-300">
-                <div className="absolute inset-0 bg-purple-500/3 rounded-2xl sm:rounded-3xl" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(147,51,234,0.03),transparent_70%)] rounded-2xl sm:rounded-3xl" />
-
-                <div className="relative z-10">
-                  <div className="text-center mb-8 sm:mb-10 md:mb-12">
-                    <div className="inline-flex items-center gap-2 sm:gap-3 px-4 sm:px-6 py-2 sm:py-3 rounded-full bg-black/40 border border-purple-500/15 mb-4 sm:mb-6">
-                      <Diamond className="w-4 h-4 sm:w-5 sm:h-5 text-purple-400/70" />
-                      <span className="text-purple-300/70 font-bold text-xs sm:text-sm uppercase tracking-wider">
-                        Premium Contact
-                      </span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white mb-4 sm:mb-6 leading-tight">
-                      Send Your{" "}
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-300 to-purple-200">
-                        Message
-                      </span>
-                    </h3>
-                    <p className="text-gray-300 text-base sm:text-lg md:text-xl leading-relaxed">
-                      Ready to discuss your next big project? Let's make it happen.
-                    </p>
-                  </div>
-
-                  <form id="contact-form" action={handleSubmit} className="space-y-6 sm:space-y-8">
-                    <div className="grid sm:grid-cols-2 gap-6 sm:gap-8">
-                      <div className="space-y-3 sm:space-y-4">
-                        <label
-                          htmlFor="name"
-                          className="text-purple-300/70 text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center gap-2"
-                        >
-                          <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-purple-500/60 rounded-full"></div>
-                          Full Name *
-                        </label>
-                        <Input
-                          id="name"
-                          name="name"
-                          required
-                          className="h-12 sm:h-14 md:h-16 bg-black/40 border-purple-500/10 text-white placeholder:text-gray-500 focus:border-purple-500/30 focus:ring-purple-500/10 rounded-xl sm:rounded-2xl text-sm sm:text-base md:text-lg backdrop-blur-xl font-medium hover:border-purple-500/20 transition-all duration-300"
-                          placeholder="Your full name"
-                        />
-                      </div>
-                      <div className="space-y-3 sm:space-y-4">
-                        <label
-                          htmlFor="email"
-                          className="text-purple-300/70 text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center gap-2"
-                        >
-                          <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-purple-500/60 rounded-full"></div>
-                          Email Address *
-                        </label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          required
-                          className="h-12 sm:h-14 md:h-16 bg-black/40 border-purple-500/10 text-white placeholder:text-gray-500 focus:border-purple-500/30 focus:ring-purple-500/10 rounded-xl sm:rounded-2xl text-sm sm:text-base md:text-lg backdrop-blur-xl font-medium hover:border-purple-500/20 transition-all duration-300"
-                          placeholder="your@email.com"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-3 sm:space-y-4">
-                      <label
-                        htmlFor="subject"
-                        className="text-purple-300/70 text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center gap-2"
-                      >
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-purple-500/60 rounded-full"></div>
-                        Subject *
-                      </label>
-                      <Input
-                        id="subject"
-                        name="subject"
-                        required
-                        className="h-12 sm:h-14 md:h-16 bg-black/40 border-purple-500/10 text-white placeholder:text-gray-500 focus:border-purple-500/30 focus:ring-purple-500/10 rounded-xl sm:rounded-2xl text-sm sm:text-base md:text-lg backdrop-blur-xl font-medium hover:border-purple-500/20 transition-all duration-300"
-                        placeholder="What's this about?"
-                      />
-                    </div>
-
-                    <div className="space-y-3 sm:space-y-4">
-                      <label
-                        htmlFor="message"
-                        className="text-purple-300/70 text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center gap-2"
-                      >
-                        <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 bg-purple-500/60 rounded-full"></div>
-                        Message *
-                      </label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        required
-                        rows={6}
-                        className="bg-black/40 border-purple-500/10 text-white placeholder:text-gray-500 focus:border-purple-500/30 focus:ring-purple-500/10 rounded-xl sm:rounded-2xl text-sm sm:text-base md:text-lg resize-none backdrop-blur-xl font-medium hover:border-purple-500/20 transition-all duration-300 min-h-[120px] sm:min-h-[140px] md:min-h-[160px]"
-                        placeholder="Tell me about your project, booking request, collaboration idea, or business opportunity. Be specific about your vision and timeline..."
-                      />
-                    </div>
-
-                    <Button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full h-14 sm:h-16 md:h-18 lg:h-20 bg-black border border-purple-500/30 hover:border-purple-500/50 text-purple-300 hover:text-purple-200 font-black text-base sm:text-lg md:text-xl rounded-xl sm:rounded-2xl transition-all duration-300 transform hover:scale-[1.01] hover:shadow-xl hover:text-black hover:shadow-purple-500/20 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none group shadow-lg shadow-purple-500/10"
-                    >
-                      {isSubmitting ? (
-                        <div className="flex items-center gap-3 sm:gap-4">
-                          <div className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 border-2 sm:border-3 border-purple-500/30 border-t-purple-400 rounded-full animate-spin"></div>
-                          <span>Sending Your Message...</span>
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-3 hover:text-black sm:gap-4">
-                          <Crown className="w-5 hover:text-black h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 group-hover:rotate-6 transition-transform duration-300" />
-                          <span className="hover:text-black">Send Elite Message</span>
-                          <Send className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
-                        </div>
-                      )}
-                    </Button>
-                  </form>
-                </div>
-              </div>
+              <BookingForm onSubmit={handleSubmit} isSubmitting={isSubmitting} />
             </motion.div>
           </div>
         </div>
