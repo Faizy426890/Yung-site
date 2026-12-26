@@ -14,10 +14,6 @@ const script = mrsSaintDelafield;
 const IMG = {
   cover:
     "https://www.shutterstock.com/shutterstock/videos/3400292143/thumb/7.jpg?ip=x480",
-  thumbA:
-    "https://res.cloudinary.com/diml90c1y/image/upload/v1758593360/WhatsApp_Image_2025-09-06_at_14.54.45_d7ff1500_pxyd7m.jpg",
-  thumbB:
-    "https://res.cloudinary.com/diml90c1y/image/upload/v1758593339/WhatsApp_Image_2025-09-06_at_14.54.44_2911c722_iiogdq.jpg",
   backCover:
     "https://res.cloudinary.com/diml90c1y/image/upload/v1758593349/WhatsApp_Image_2025-09-06_at_14.54.44_a12d514b_plg7wm.jpg",
 };
@@ -139,14 +135,6 @@ export default function PortfolioSection() {
 
               <div>
                 <Waveform className="h-24 w-full" />
-                <div className="mt-6 grid gap-2.5">
-                  {[IMG.thumbA, IMG.thumbB].map((src, i) => (
-                    <div key={src} className="aspect-[4/3] overflow-hidden rounded-md ring-1 ring-[#efe4d2]/15">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={src} alt={`Yung Ravage press photo ${i + 1}`} loading="lazy" className={`h-full w-full object-cover ${sepia}`} />
-                    </div>
-                  ))}
-                </div>
                 <p className="mt-3 text-[11px] leading-snug text-[#efe4d2]/45">
                   Press photos available on request.
                 </p>
