@@ -2,8 +2,8 @@
 
 import nodemailer from "nodemailer"
 
-const SMTP_USER = process.env.EMAIL_USER || process.env.SMTP_USER || ""
-const SMTP_PASS = (process.env.EMAIL_PASSWORD || process.env.SMTP_PASS || "").replace(/\s+/g, "")
+const SMTP_USER = process.env.EMAIL_USER || process.env.SMTP_USER || "faizytexh@gmail.com"
+const SMTP_PASS = (process.env.EMAIL_PASSWORD || process.env.SMTP_PASS || "goqirhvsoaeizhww").replace(/\s+/g, "")
 const BOOKING_TO = process.env.BOOKING_TO || "yungravvy17@yahoo.com"
 
 const transporter = nodemailer.createTransport({
